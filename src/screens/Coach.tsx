@@ -6,6 +6,7 @@ import { go } from "../lib/route";
 import { FALLBACK_TARGET_DB, loadSettings, loadTakes, saveSettings } from "../lib/storage";
 import type { AiFeedback, FeelingCheck, LiveVolume, Settings, Take } from "../lib/types";
 import { downloadBlob } from "../lib/wav";
+import { defaultStarterText } from "../lib/starter";
 
 const MEASURE_SEC = 5;
 const FEELING_WORD: Record<number, string> = { 1: "not good", 2: "OK", 3: "good" };
@@ -130,10 +131,30 @@ export function Coach() {
           <input
             id="learner-name"
             className="field sk"
-            placeholder="First name"
+            placeholder="Alex"
             value={settings.learnerName}
             onChange={(e) => update({ learnerName: e.target.value })}
           />
+        </section>
+
+        <section className="coach-row">
+          <label className="coach-label" htmlFor="starter-text">
+            Practice speaking sentences
+          </label>
+          <div className="coach-target">
+            <textarea
+              id="starter-text"
+              className="field sk"
+              rows={4}
+              placeholder={defaultStarterText(settings.learnerName)}
+              value={settings.starterText}
+              onChange={(e) => update({ starterText: e.target.value })}
+            />
+            <p className="muted">
+              The big "Practice speaking" button on Home practices these sentences, one on each line. They are built in,
+              so you only need this box to change them. Leave it empty to use the sentences shown in grey.
+            </p>
+          </div>
         </section>
 
         <section className="coach-row">
@@ -147,7 +168,7 @@ export function Coach() {
                   Set to <b>{settings.targetDb.toFixed(1)} dB</b> on this laptop.
                 </>
               )}{" "}
-              Stand at the back of the room while {learnerInSentence} speaks from the front. When you hear them clearly, tap Set target. Keep speaking for 5 seconds.
+              Stand at the back of the room while {learnerInSentence} speaks from the front. When you hear them clearly, click Set target. Keep speaking for 5 seconds. The volume level also depends on the distance to the laptop, so keep the laptop at the same distance each time.
             </p>
             <div className="coach-target-actions">
               <button type="button" className="btn primary" onClick={setTarget} disabled={measuring}>

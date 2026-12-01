@@ -17,7 +17,7 @@ Open <http://localhost:5173> in **Chrome**. The microphone works on `localhost` 
 Other commands:
 
 ```bash
-npm test          # unit tests (Q&A paste parsing, Done messages, audio math, WAV file)
+npm test          # unit tests (Q&A paste parsing, Done messages, directions, starter sentences, audio math, WAV file)
 npm run build     # type-check and build into dist/
 npm run preview   # serve the built app from dist/
 ```
@@ -52,12 +52,12 @@ GitHub Pages serves static files from a repository over HTTPS. A GitHub Actions 
 
 `vite.config.ts` uses `base: "./"`, so the build works with any repository name. The app uses `#/` routes, so GitHub Pages needs no extra server setup.
 
-**Note:** a public repository makes the code public. The code has no personal data. The learner's name, scripts and recordings are saved only in their browser, never in the repository.
+**Note:** a public repository makes the code public. The code includes the learner's first name and the built-in practice sentences. Their own scripts, take log and recordings are saved only in their browser, never in the repository.
 
 ## Set up the learner's laptop (once)
 
 1. Open the app in Chrome. Tap the gear icon (top-right on Home) to open the coach settings.
-2. Type the learner's name for the Home greeting.
+2. The learner's name and the **practice speaking sentences** are built in (`src/lib/storage.ts` and `src/lib/starter.ts`), so there is nothing to type. The big "Practice speaking" button on Home practices the sentences. To change them for one laptop, use the coach settings.
 3. **Set the target:**
    - Put the laptop where the learner usually practices.
    - In macOS **System Settings → Sound → Input**, set the input volume to one level and do not change it later.
@@ -70,7 +70,7 @@ GitHub Pages serves static files from a repository over HTTPS. A GitHub Actions 
 
 | Setting | Options |
 |---|---|
-| Live volume | Meter / Calm (default) / Off |
+| Live volume | Meter (default) / Calm / Off |
 | Feeling check | Off / After each try (default) / Before and after the session |
 | AI feedback | Off (default) / Gemini link |
 
@@ -91,6 +91,8 @@ Each try saves its settings in the take log, so you can compare them later. Chan
 |---|---|
 | ChatGPT and Gemini prompts (write them with the learner) | `src/lib/prompts.ts` |
 | Done messages | `src/lib/progress.ts` |
+| Practice directions | `src/components/Directions.tsx` |
+| Default practice speaking sentences | `src/lib/starter.ts` |
 | Pause gate and display range | `src/lib/audio.ts` (`GATE_DB`, `RANGE_DB`) |
 | Q&A paste formats | `src/lib/qa.ts` |
 | Lo-fi styles | `src/styles.css` |

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BackLink } from "../components/BackLink";
+import { Directions } from "../components/Directions";
 import { Faces } from "../components/Faces";
 import { BulbIcon, MicIcon, PlayIcon, StopIcon } from "../components/Icons";
 import { MicError, PracticeSession, type Level } from "../lib/audio";
@@ -157,19 +158,17 @@ export function Practice({ id }: { id: string }) {
         <BackLink onClick={leave} />
         {live && settings.liveVolume === "off" && (
           <span className="mic-on muted">
-            <MicIcon /> Microphone on
+            Microphone on <MicIcon />
           </span>
         )}
       </div>
 
-      <div className="title-row">
-        <h2 className="title">{script.name.trim() || "Untitled script"}</h2>
-        {isQA && questions.length > 0 && (
-          <span className="muted">
-            Question {qIndex + 1} of {questions.length}
-          </span>
-        )}
-      </div>
+      <Directions mode={script.mode} liveVolume={settings.liveVolume} />
+      {isQA && questions.length > 0 && (
+        <p className="q-count muted">
+          Question {qIndex + 1} of {questions.length}
+        </p>
+      )}
 
       <main className={`main practice-main ${meterOn ? "with-meter" : ""}`}>
         <div className="practice-box sk">
@@ -197,7 +196,7 @@ export function Practice({ id }: { id: string }) {
                     <>
                       <span className="spot-line1 muted">Answer in your own words.</span>
                       <span className="spot-line2">
-                        <BulbIcon /> Want help? Tap to see your answer.
+                        Want help? Click to see your answer. <BulbIcon />
                       </span>
                     </>
                   )}
@@ -214,20 +213,27 @@ export function Practice({ id }: { id: string }) {
         </div>
 
         {meterOn && (
-          <div className="meter sk" aria-hidden>
-            <span className="meter-target-label">target</span>
-            <div className="meter-target" />
-            <div
-              className={`meter-fill ${atTarget ? "full" : ""}`}
-              style={{ height: `${(live ? level.closeness : 0) * 85}%` }}
-            />
+          <div className="meter-col">
+            <div className="meter sk" aria-hidden>
+              <span className="meter-target-label">target</span>
+              <span className="meter-vol-label">volume<br />level</span>
+              <div className="meter-target" />
+              <div
+                className={`meter-fill ${atTarget ? "full" : ""}`}
+                style={{ height: `${(live ? level.closeness : 0) * 85}%` }}
+              />
+            </div>
+            {/* The microphone sits under the meter: this is where the volume level comes from. */}
+            <span className={`meter-mic ${live ? "on" : ""}`} title={live ? "Microphone on" : "Microphone off"}>
+              <MicIcon />
+              <span className="sr-only">{live ? "Microphone on" : "Microphone off"}</span>
+            </span>
           </div>
         )}
       </main>
 
       <footer className="footer">
         <div className="footer-left">
-          {phase === "ready" && !error && <span className="muted hint">Tap Start when you are ready.</span>}
           {error && (
             <span className="note" role="alert">
               {error}
@@ -236,12 +242,12 @@ export function Practice({ id }: { id: string }) {
         </div>
         {phase === "ready" && (
           <button type="button" className="btn primary" onClick={start} disabled={isQA && questions.length === 0}>
-            <MicIcon /> Start
+            Start <PlayIcon />
           </button>
         )}
         {live && (!isQA || isLastQuestion) && (
           <button type="button" className="btn primary" onClick={() => void finish()}>
-            <StopIcon /> Done
+            Done <StopIcon />
           </button>
         )}
         {live && isQA && !isLastQuestion && (

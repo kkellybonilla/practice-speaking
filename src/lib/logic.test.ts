@@ -3,6 +3,9 @@ import { closenessFor, rmsDb } from "./audio";
 import { doneMessage } from "./progress";
 import { parseQA, scriptLines } from "./qa";
 import { encodeWav } from "./wav";
+import { defaultStarterText, starterText } from "./starter";
+import { directionsText } from "../components/Directions";
+import { DEFAULT_SETTINGS } from "./storage";
 
 describe("parseQA", () => {
   it("reads ChatGPT's Question/Answer format", () => {
@@ -99,5 +102,45 @@ describe("audio math", () => {
     expect(tag(8)).toBe("WAVE");
     expect(view.getUint32(24, true)).toBe(16000);
     expect(wav.size).toBe(44 + 32000);
+  });
+});
+
+describe("starter sentences", () => {
+  it("has the learner's name and sentences built in, with no setup", () => {
+    expect(starterText(DEFAULT_SETTINGS).split("\n")).toEqual([
+      "Hi, my name is Alex.",
+      "I like learning about math and science.",
+      "My favorite sport is football.",
+      "Thank you for listening.",
+    ]);
+  });
+
+  it("uses the learner name when there is one", () => {
+    expect(defaultStarterText("Sam").split("\n")[0]).toBe("Hi, my name is Sam.");
+  });
+
+  it("never writes an empty name", () => {
+    expect(defaultStarterText("  ")).not.toMatch(/name is/);
+  });
+
+  it("uses the coach's own sentences when they are set", () => {
+    expect(starterText({ ...DEFAULT_SETTINGS, starterText: "One.\nTwo." })).toBe("One.\nTwo.");
+  });
+});
+
+describe("directionsText", () => {
+  it("names Start first and Done last for a script with the meter", () => {
+    const t = directionsText("script", "meter");
+    expect(t.startsWith("Click Start to practice speaking.")).toBe(true);
+    expect(t).toContain("the green bar on the right shows your volume level");
+    expect(t.endsWith("When you finish reading your sentences, click Done.")).toBe(true);
+  });
+
+  it("explains Next and Done for Q&A", () => {
+    expect(directionsText("qa", "meter")).toContain("When you finish answering a question, click Next.");
+  });
+
+  it("leaves out the volume sentence when live volume is off", () => {
+    expect(directionsText("script", "off")).not.toMatch(/volume level/);
   });
 });

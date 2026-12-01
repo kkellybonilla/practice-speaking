@@ -32,6 +32,8 @@ export interface Settings {
   liveVolume: LiveVolume;
   feelingCheck: FeelingCheck;
   aiFeedback: AiFeedback;
+  /** Sentences for the big "Practice speaking" button, one per line. "" = use the default. */
+  starterText: string;
 }
 
 /** One practice try. The take log keeps these; audio is stored apart. */

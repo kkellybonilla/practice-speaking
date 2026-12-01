@@ -10,11 +10,12 @@ const KEYS = {
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
-  learnerName: "",
+  learnerName: "Alex",
   targetDb: null,
-  liveVolume: "calm",
+  liveVolume: "meter",
   feelingCheck: "after",
   aiFeedback: "off",
+  starterText: "",
 };
 
 /** Used until the coach sets a real target. A typical speaking level for a laptop mic. */
@@ -82,7 +83,11 @@ export function sortScripts(scripts: Script[]): Script[] {
 
 // ---------- Settings ----------
 export function loadSettings(): Settings {
-  return { ...DEFAULT_SETTINGS, ...readJson<Partial<Settings>>(KEYS.settings, {}) };
+  const saved = readJson<Partial<Settings>>(KEYS.settings, {});
+  const settings = { ...DEFAULT_SETTINGS, ...saved };
+  // An empty name (for example, saved by an older version) falls back to the built-in name.
+  if (!settings.learnerName.trim()) settings.learnerName = DEFAULT_SETTINGS.learnerName;
+  return settings;
 }
 
 export function saveSettings(settings: Settings): void {

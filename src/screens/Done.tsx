@@ -156,10 +156,10 @@ export function Done({ takeId }: { takeId: string }) {
           {take.hasAudio && (
             <>
               <button type="button" className="btn" onClick={toggleListen}>
-                {playing ? <PauseIcon /> : <PlayIcon />} {playing ? "Pause" : "Listen"}
+                {playing ? "Pause" : "Listen"} {playing ? <PauseIcon /> : <PlayIcon />}
               </button>
               <button type="button" className="btn" onClick={toggleKeep} aria-pressed={take.kept}>
-                {take.kept ? "★ Kept" : "☆ Keep"}
+                {take.kept ? "Kept ★" : "Keep ☆"}
               </button>
             </>
           )}
