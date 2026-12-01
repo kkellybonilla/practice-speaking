@@ -140,6 +140,10 @@ describe("directionsText", () => {
     expect(directionsText("qa", "meter")).toContain("When you finish answering a question, click Next.");
   });
 
+  it("tells the learner to read the answer shown under each question", () => {
+    expect(directionsText("qa", "meter")).toContain("practice speaking by reading the answer to each question out loud");
+  });
+
   it("leaves out the volume sentence when live volume is off", () => {
     expect(directionsText("script", "off")).not.toMatch(/volume level/);
   });

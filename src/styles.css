@@ -202,7 +202,6 @@ input:focus-visible, textarea:focus-visible {
   gap: 6px;
   width: 100%;
   padding: 14px 20px;
-  cursor: pointer;
   text-align: left;
   border-width: 2.5px;
 }
@@ -210,7 +209,6 @@ input:focus-visible, textarea:focus-visible {
 .spot-line1 { display: flex; justify-content: space-between; width: 100%; font-size: 18px; }
 .spot-line2 { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; }
 .spot-line2.answer { font-family: var(--read); font-size: 26px; }
-.hide { color: var(--muted); }
 .hint { font-size: 19px; }
 .mic-on { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; }
 

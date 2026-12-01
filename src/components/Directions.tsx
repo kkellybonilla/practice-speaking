@@ -20,8 +20,8 @@ function ButtonPicture({ kind }: { kind: "start" | "next" | "done" }) {
   );
 }
 
-function volumeSentence(mode: Mode, liveVolume: LiveVolume): string {
-  const as = mode === "qa" ? "As you answer" : "As you read";
+function volumeSentence(liveVolume: LiveVolume): string {
+  const as = "As you read";
   if (liveVolume === "meter") {
     return `${as}, the green bar on the right shows your volume level. Speak loud enough for the green bar to reach the dashed target line. `;
   }
@@ -36,13 +36,13 @@ export function directionsText(mode: Mode, liveVolume: LiveVolume): string {
   const lead = "Click Start to practice speaking.";
   const what =
     mode === "qa"
-      ? "When you click Start, practice speaking by answering each question out loud, in your own words. "
+      ? "When you click Start, practice speaking by reading the answer to each question out loud. "
       : "When you click Start, practice speaking by reading your sentences out loud. ";
   const end =
     mode === "qa"
       ? "When you finish answering a question, click Next. When you finish answering the last question, click Done."
       : "When you finish reading your sentences, click Done.";
-  return `${lead} ${what}${volumeSentence(mode, liveVolume)}${end}`;
+  return `${lead} ${what}${volumeSentence(liveVolume)}${end}`;
 }
 
 export function Directions({ mode, liveVolume }: { mode: Mode; liveVolume: LiveVolume }) {
@@ -53,9 +53,9 @@ export function Directions({ mode, liveVolume }: { mode: Mode; liveVolume: LiveV
       </p>
       <p className="dir-body" aria-hidden>
         {mode === "qa"
-          ? "When you click Start, practice speaking by answering each question out loud, in your own words. "
+          ? "When you click Start, practice speaking by reading the answer to each question out loud. "
           : "When you click Start, practice speaking by reading your sentences out loud. "}
-        {volumeSentence(mode, liveVolume)}
+        {volumeSentence(liveVolume)}
         {mode === "qa" ? (
           <>
             When you finish answering a question, click <ButtonPicture kind="next" />. When you finish answering the last

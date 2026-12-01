@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BackLink } from "../components/BackLink";
 import { Directions } from "../components/Directions";
 import { Faces } from "../components/Faces";
-import { BulbIcon, MicIcon, PlayIcon, StopIcon } from "../components/Icons";
+import { MicIcon, PlayIcon, StopIcon } from "../components/Icons";
 import { MicError, PracticeSession, type Level } from "../lib/audio";
 import { scriptLines } from "../lib/qa";
 import { go } from "../lib/route";
@@ -41,7 +41,6 @@ export function Practice({ id }: { id: string }) {
   const [level, setLevel] = useState<Level>({ closeness: 0, db: null });
   const [error, setError] = useState<string | null>(null);
   const [qIndex, setQIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
   const session = useRef<PracticeSession | null>(null);
 
   // Stop the microphone if the learner leaves the screen.
@@ -110,7 +109,6 @@ export function Practice({ id }: { id: string }) {
       return;
     }
     setQIndex((i) => i + 1);
-    setShowAnswer(false); // each question starts with the answer hidden
   };
 
   const leave = () => {
@@ -179,28 +177,11 @@ export function Practice({ id }: { id: string }) {
               <>
                 <p className="q-label muted">Question</p>
                 <p className="question">{questions[qIndex].q}</p>
-                <button
-                  type="button"
-                  className={`answer-spot sk ${showAnswer ? "open" : "dashed"}`}
-                  onClick={() => setShowAnswer((v) => !v)}
-                  aria-expanded={showAnswer}
-                >
-                  {showAnswer ? (
-                    <>
-                      <span className="spot-line1 muted">
-                        Your answer <span className="hide">Hide</span>
-                      </span>
-                      <span className="spot-line2 answer">{questions[qIndex].a || "(No answer saved.)"}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className="spot-line1 muted">Answer in your own words.</span>
-                      <span className="spot-line2">
-                        Want help? Click to see your answer. <BulbIcon />
-                      </span>
-                    </>
-                  )}
-                </button>
+                {/* The answer is always shown, so the learner never has to look for it. */}
+                <div className="answer-spot sk open">
+                  <span className="spot-line1 muted">Your answer</span>
+                  <span className="spot-line2 answer">{questions[qIndex].a || "(No answer saved.)"}</span>
+                </div>
               </>
             )
           ) : (
